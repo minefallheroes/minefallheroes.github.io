@@ -1,0 +1,2 @@
+# This website shows no ads. The Minefall Heroes app's ads are listed in app-ads.txt.
+placeholder.example.com, placeholder, DIRECT, placeholder
