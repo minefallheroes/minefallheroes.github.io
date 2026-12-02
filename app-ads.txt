@@ -1,1 +1,1 @@
-# AdMob line goes here once config/platforms/android.json → admob.live.appId is set (npm run site)
+google.com, pub-7368579921307275, DIRECT, f08c47fec0942fa0
