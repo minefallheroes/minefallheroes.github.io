@@ -45,5 +45,6 @@ section { margin-bottom: 44px; scroll-margin-top: 16px; }
 .controls h3 { margin: 0 0 6px; color: var(--amber); }
 .controls li { margin: 6px 0; }
 .grid figure { margin: 0; }
+.grid.single { grid-template-columns: minmax(0, 720px); justify-content: center; margin: 18px 0; }
 .grid figcaption { color: var(--muted); font-size: 15px; margin-top: 6px; text-align: center; }
 .safe .features div { border-color: rgba(110, 231, 183, .35); }
