@@ -1,0 +1,1 @@
+{"default":"demo","detect":[],"envs":{"demo":{"label":"DEMO","badge":"","storagePrefix":"mh.demo.","ads":"off","purchases":"store","testTools":false,"accounts":false,"switchTo":[],"ownerTools":false,"mockAdSeconds":0,"clean":true,"demo":true,"live":{"enabled":false}}}}

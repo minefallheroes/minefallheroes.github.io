@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#050b12">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Minefall Heroes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Minefall Heroes</title>
+<link rel="stylesheet" href="style.css?v=58">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <!-- ===== MINE HUD ===== -->
+  <div id="mineHud" class="hud hidden">
+    <div class="hud-top">
+      <div class="pill strong" id="mineName"></div>
+      <div class="pill" id="minePick"></div>
+      <button class="pill timer hidden" id="mineTimer" title="Mining time left — tap to watch a video for more time">⏱ 3:00</button>
+      <div class="grow"></div>
+      <button class="icon-btn" id="mineSettings" title="Settings">⚙️</button>
+      <button class="btn small" id="mineExit">⬅ Base</button>
+    </div>
+    <div id="mineLoot" class="loot"></div>
+    <div class="minectl"><button id="digBtn" class="digbtn"><span class="fi">⛏️</span><span>DIG</span></button></div>
+    <div class="hint">Move &amp; dig: <b>WASD / Arrows</b> · Walk into 🐍 🐱 🌿 💧 to collect, ♥ animals to tame · <b>L</b> trip bag · <b>Esc</b> leave</div>
+  </div>
+
+  <!-- ===== BATTLE HUD ===== -->
+  <div id="battleHud" class="hud hidden">
+    <div class="hud-top">
+      <div class="hpbox">
+        <span class="hp-label">❤</span>
+        <div class="bar"><div id="hpFill" class="fill hp"></div><div id="shieldFill" class="fill shield"></div></div>
+        <span id="hpText" class="hp-text"></span>
+      </div>
+      <div class="pill" id="battleInfo"></div>
+      <div class="pill strong" id="enemyCount"></div>
+      <div class="grow"></div>
+      <button class="btn small" id="battleExit">⏸ Pause</button>
+    </div>
+    <div id="bossBar" class="hidden"><span id="bossName"></span><div class="bb-bar"><div id="bossFill"></div></div><span id="bossHp"></span></div>
+    <div id="potionBar" class="potionbar"></div>
+    <div id="hotbar" class="hotbar"></div>
+    <div id="touchCtl" class="touchctl">
+      <div class="wpn-switch">
+        <button data-wbest class="best" title="Best weapon">⭐</button>
+        <button id="wpnChip" class="wpn-chip" title="Weapon wheel: hold and slide to a weapon, or tap to open"></button>
+      </div>
+      <div id="wpnName" class="wpn-name"></div>
+      <button id="fireBtn" class="firebtn" title="Slide round the ring to aim, tap the middle to fire"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><g><path d="M50 3 L56 10 L44 10 Z"/><path d="M50 3 L56 10 L44 10 Z" transform="rotate(45 50 50)"/><path d="M50 3 L56 10 L44 10 Z" transform="rotate(90 50 50)"/><path d="M50 3 L56 10 L44 10 Z" transform="rotate(135 50 50)"/><path d="M50 3 L56 10 L44 10 Z" transform="rotate(180 50 50)"/><path d="M50 3 L56 10 L44 10 Z" transform="rotate(225 50 50)"/><path d="M50 3 L56 10 L44 10 Z" transform="rotate(270 50 50)"/><path d="M50 3 L56 10 L44 10 Z" transform="rotate(315 50 50)"/></g></svg><span class="aimdir" aria-hidden="true"></span><span class="mid"><span class="fi">🎯</span><span class="ft">FIRE</span></span></button>
+    </div>
+    <div id="wpnWheel" class="wpn-wheel"></div>
+  </div>
+
+  <!-- ===== BASE / HUB ===== -->
+  <div id="hub" class="screen">
+    <header class="topbar">
+      <h1>⛏️ Minefall Heroes</h1>
+      <div class="header-right">
+        <div id="hubStats" class="stats"></div>
+        <button class="icon-btn" id="soundBtn" title="Mute (M)">🔊</button>
+        <button class="icon-btn" id="settingsBtn" title="Settings">⚙️</button>
+        <button class="icon-btn" id="fsBtn" title="Fullscreen">⛶</button>
+      </div>
+    </header>
+    <div class="hub-body" id="hubBody">
+      <section id="tab-play" class="tab active"></section>
+      <section id="tab-backpack" class="tab"></section>
+      <section id="tab-craft" class="tab"></section>
+      <section id="tab-pets" class="tab"></section>
+      <section id="tab-shop" class="tab"></section>
+      <section id="tab-help" class="tab"></section>
+    </div>
+    <nav class="tabs botnav">
+      <button data-tab="play" class="active"><span class="ni">🏠</span><span>Home</span></button>
+      <button data-tab="backpack"><span class="ni">🎒</span><span>Bag</span></button>
+      <button data-tab="craft"><span class="ni">🔨</span><span>Craft</span></button>
+      <button data-tab="pets"><span class="ni">🐾</span><span>Pets</span></button>
+      <button data-tab="shop" class="shoptab"><span class="ni">👑</span><span>Shop</span></button>
+      <button data-tab="help"><span class="ni">❓</span><span>Help</span></button>
+    </nav>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <h2 id="modalTitle"></h2>
+      <div id="modalBody"></div>
+      <div id="modalBtns" class="modal-btns"></div>
+    </div>
+  </div>
+  <div id="toasts"></div>
+</div>
+<div id="rotate">📱 Turn your phone sideways to play</div>
+
+<!-- config/*.json → window.CONFIG, then the game scripts (see js/boot.js) -->
+<script src="js/boot.js?v=98"></script>
+</body>
+</html>

@@ -12,6 +12,7 @@ h1 { font-size: clamp(36px, 6vw, 56px); margin: 18px 0 4px; background: linear-g
 .credit { color: var(--muted); }
 .play { display: inline-block; margin-top: 14px; padding: 12px 26px; border-radius: 999px; background: linear-gradient(180deg, #ffd79a, var(--amber) 55%, #ef9a3c); color: #3a2200; font-weight: 700; text-decoration: none; box-shadow: 0 4px 0 #a8661f; }
 .play.soon { opacity: .85; cursor: default; }
+.play.demo { margin-left: 8px; background: linear-gradient(180deg, #b9f5d8, #5fd1a0 55%, #34a877); color: #06281a; box-shadow: 0 4px 0 #1f7a54; }
 main { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 20px 0 40px; }
 .features div, .parents, .doc { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px; backdrop-filter: blur(6px); }
