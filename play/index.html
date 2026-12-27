@@ -13,7 +13,7 @@
 <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Minefall Heroes</title>
-<link rel="stylesheet" href="style.css?v=58">
+<link rel="stylesheet" href="style.css?v=61">
 </head>
 <body>
 <div id="app">
@@ -24,7 +24,7 @@
     <div class="hud-top">
       <div class="pill strong" id="mineName"></div>
       <div class="pill" id="minePick"></div>
-      <button class="pill timer hidden" id="mineTimer" title="Mining time left — tap to watch a video for more time">⏱ 3:00</button>
+      <div class="pill timer hidden" id="mineTimer" title="Mining time left">⏱ 3:00</div>
       <div class="grow"></div>
       <button class="icon-btn" id="mineSettings" title="Settings">⚙️</button>
       <button class="btn small" id="mineExit">⬅ Base</button>
@@ -98,10 +98,20 @@
     </div>
   </div>
   <div id="toasts"></div>
+
+  <!-- start / resume gate (js/main.js Gate; AGENTS.md pause gate standard): an opaque static screen, no animation until a tap -->
+  <div id="gate" class="gate hidden" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-box">
+      <div class="gate-gem" aria-hidden="true">⛏️</div>
+      <h2 id="gateTitle">Minefall Heroes</h2>
+      <p id="gateSub">Tap to play</p>
+      <button id="gateBtn" class="btn gate-btn" autofocus>▶ Tap to play</button>
+    </div>
+  </div>
 </div>
 <div id="rotate">📱 Turn your phone sideways to play</div>
 
 <!-- config/*.json → window.CONFIG, then the game scripts (see js/boot.js) -->
-<script src="js/boot.js?v=98"></script>
+<script src="js/boot.js?v=101"></script>
 </body>
 </html>
